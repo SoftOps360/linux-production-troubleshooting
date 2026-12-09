@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep2 / demo 4 - the usual suspects on a real DevOps box (read-only checks). LAB USE ONLY - safe, changes nothing.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 echo "### where do logs, caches and temp files live?"
 du -sh /var/log /var/cache /var/lib /tmp 2>/dev/null | sort -rh
 echo; echo "### the biggest things under /var (top 8)"; du -xh --max-depth=2 /var 2>/dev/null | sort -rh | head -8

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep1 / demo 4 - find the misbehaving process, throttle it, then stop it politely.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 python3 "$(dirname "$0")/memhog.py" 60 0.4 >/dev/null 2>&1 &  MP=$!      # capture the PID at launch
 stress-ng --cpu 2 --timeout 60s >/dev/null 2>&1 &
 sleep 4

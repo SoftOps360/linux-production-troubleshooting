@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep1 / demo 8 - where 'available' comes from, RSS vs virtual memory, cold vs warm cache.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # Run privileged (needs to drop the page cache):  docker run --rm --privileged -v "<lab dir>:/lab" linux-lab:base bash /lab/ep1/08_memory_internals.sh
 echo "### /proc/meminfo - the source free(1) reads from"
 grep -E '^(MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapTotal|SwapFree):' /proc/meminfo

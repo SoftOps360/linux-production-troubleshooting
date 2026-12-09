@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep4 / demo 1 - a service in a CRASH LOOP under systemd, and what you see.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # Run inside the systemd container:  docker exec labsystemd bash /lab/ep4/01_crash_loop.sh
 mkdir -p /opt/myapp
 cat > /opt/myapp/app.py <<'PY'

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep1 / demo 7 - WHO does the OOM killer pick?  oom_score and oom_score_adj.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 #
 # Run ONE ROUND per fresh, memory-limited, privileged container (privileged = allowed to LOWER oom_score_adj):
 #   docker run --rm --privileged -m 300m --memory-swap 300m -v "<lab dir>:/lab" linux-lab:base bash /lab/ep1/07_oom_victim_choice.sh 0

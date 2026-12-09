@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep4 / demo 3 - break nginx's config on purpose, find the exact error, restore.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # docker exec labsystemd bash /lab/ep4/03_broken_config.sh
 systemctl start nginx; sleep 1
 echo "### healthy:"; systemctl is-active nginx; curl -s -o /dev/null -w "HTTP %{http_code}\n" http://localhost/

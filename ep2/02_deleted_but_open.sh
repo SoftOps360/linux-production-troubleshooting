@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep2 / demo 2 - the classic: you delete the huge log, but the space does NOT come back. LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # A process still has the file OPEN, so the kernel keeps the data until the last file descriptor closes.
 # Needs --privileged: docker run --rm --privileged -v "<lab dir>:/lab" linux-lab:base bash /lab/ep2/02_deleted_but_open.sh
 mkdir -p /mnt/data && mount -t tmpfs -o size=100m tmpfs /mnt/data

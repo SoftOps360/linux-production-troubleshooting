@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep4 / demo 4 - journalctl for forensics + boot analysis.  LAB USE ONLY (read-only).
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # docker exec labsystemd bash /lab/ep4/04_journal_forensics.sh
 echo "### journal size:  journalctl --disk-usage"; journalctl --disk-usage
 echo; echo "### which boots does the journal remember?  (an UNPLANNED reboot is invisible unless the journal is PERSISTENT)"

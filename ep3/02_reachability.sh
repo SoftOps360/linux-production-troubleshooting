@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep3 / demo 2 - refused vs timed out vs no such host: what each failure MEANS.  Run on lab-net as the "app".
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # docker run --rm --network lab-net -v "<lab dir>:/lab" linux-lab:base bash /lab/ep3/02_reachability.sh
 echo "### 1) healthy:  curl -Iv   (-I headers only, -v show the steps)"; curl -Iv --max-time 5 http://labapi:8080/ 2>&1 | grep -E "Trying|Connected|HTTP/|Host could not|Connection refused" | head -4
 echo; echo "### 2) port closed -> instantly REFUSED  (host is up, nothing listening)"; nc -zv -w 3 labapi 9999 2>&1

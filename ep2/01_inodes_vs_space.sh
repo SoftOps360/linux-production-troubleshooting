@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep2 / demo 1 - "No space left on device" while df -h shows FREE space: out of INODES.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # Needs --privileged (to mount a tiny tmpfs).  Run: docker run --rm --privileged -v "<lab dir>:/lab" linux-lab:base bash /lab/ep2/01_inodes_vs_space.sh
 mkdir -p /mnt/inodes && mount -t tmpfs -o size=50m,nr_inodes=2000 tmpfs /mnt/inodes
 echo "### a 50 MB filesystem that can hold only 2000 files"; df -h /mnt/inodes; df -i /mnt/inodes

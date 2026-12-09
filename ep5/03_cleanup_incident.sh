@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep5 - the SAFE fix path for the injected incident: confirm, change one thing, verify.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 PID=$(cat /tmp/runaway.pid 2>/dev/null)
 echo "### A) runaway process: look first, then stop it gracefully (SIGTERM, not -9)"
 ps -o pid,pcpu,etime,args -p "$PID"

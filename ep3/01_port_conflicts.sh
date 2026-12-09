@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep3 / demo 1 - "Address already in use": who owns the port?  LAB USE ONLY (any container, no network needed).
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 mkdir -p /tmp/www && cd /tmp/www
 python3 -m http.server 8080 >/dev/null 2>&1 &  FIRST=$!
 sleep 1

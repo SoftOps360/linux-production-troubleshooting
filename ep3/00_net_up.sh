@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep3 setup (run on the DOCKER HOST): a private network with one "API" container.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 #   labapi:8080  listens on 0.0.0.0   (reachable from other containers)
 #   labapi:8081  listens on 127.0.0.1 (the classic 'bound to localhost only' mistake)
 #   labapi:8083  a SLOW server: every response takes 2 seconds

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep1 / demo 2 - Buffers, cache, swap vs REAL free memory.  LAB USE ONLY. Needs root to drop caches.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 echo "### free -h (start)"; free -h
 dd if=/dev/zero of=/tmp/big.bin bs=1M count=1500 status=none; sync
 cat /tmp/big.bin > /dev/null

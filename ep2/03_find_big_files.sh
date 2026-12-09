@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep2 / demo 3 - find what is eating the disk: df -> du -> find.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 mkdir -p /tmp/lab/{logs,cache,uploads,old}
 dd if=/dev/zero of=/tmp/lab/logs/app.log     bs=1M count=120 status=none
 dd if=/dev/zero of=/tmp/lab/logs/error.log   bs=1M count=40  status=none

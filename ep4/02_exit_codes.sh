@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep4 / demo 2 - reading exit codes and signals in systemctl status.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # docker exec labsystemd bash /lab/ep4/02_exit_codes.sh
 mk() {   # $1 = name, $2 = ExecStart line   (NOTE: systemd treats $$ in a unit file as ONE literal $, so we write $$$$ to give bash its own $$ = its PID)
   printf '[Service]\nType=oneshot\nExecStart=%s\n' "$2" > "/etc/systemd/system/t-$1.service"

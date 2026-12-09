@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep1 / demo 6 - process states: R running, S sleeping, T stopped, Z zombie.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 sleep 300 &            SLEEPER=$!                                   # S: sleeping, waiting for something
 stress-ng --cpu 1 --timeout 60s >/dev/null 2>&1 &                   # R: running on a CPU
 python3 - <<'PY' &

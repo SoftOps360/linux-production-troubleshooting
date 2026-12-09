@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep1 / demo 3 - a REAL OOM kill, safely, in a memory-limited container.  Run this on the DOCKER HOST.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 #
 # Why a container: the limit (256 MB) is enforced by the kernel's memory cgroup, so only this container's
 # process is killed and the machine stays healthy. NEVER trigger a global OOM on a shared/production host:

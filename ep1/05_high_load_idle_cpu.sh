@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep1 / demo 5 - HIGH load average but IDLE CPU: processes stuck waiting on DISK (state D). LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # Linux counts processes in uninterruptible sleep (D, usually disk I/O) in the load average.
 echo "### before"; uptime
 stress-ng --hdd 8 --hdd-bytes 256M --timeout 40s >/dev/null 2>&1 &

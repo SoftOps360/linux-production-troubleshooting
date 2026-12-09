@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep3 / demo 3 - DNS failures: wrong name, wrong resolver, and who answers first.  Run on lab-net as the "app".
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # docker run --rm --network lab-net -v "<lab dir>:/lab" linux-lab:base bash /lab/ep3/03_dns.sh
 echo "### 1) which resolver does this machine use?"; cat /etc/resolv.conf | grep -v '^#' | grep -v '^$'
 echo; echo "### 2) a name that exists:  dig +short labapi"; dig +short labapi

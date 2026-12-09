@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep5 - inject a realistic multi-cause "incident" so the triage checklist has something to find.  LAB USE ONLY.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # Needs --privileged (tmpfs mount).  Undo with:  bash /lab/ep5/03_cleanup_incident.sh
 # Story: "the checkout API is slow and then stops responding after last night's deploy"
 #   cause A: a runaway process (a deploy left a busy loop running)      -> CPU / load

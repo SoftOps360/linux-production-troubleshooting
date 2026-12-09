@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep1 / demo 1 - CPU utilisation vs load average.  LAB USE ONLY (run in a throwaway VM/container).
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # Burns every CPU for 40s, then shows what each tool reports. Needs: stress-ng, procps.
 CPUS=$(nproc)
 echo "### nproc = $CPUS   (a load average equal to this number means 'fully busy')"

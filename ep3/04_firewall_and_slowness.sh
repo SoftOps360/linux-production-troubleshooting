@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep3 / demo 4 - slow vs blocked vs lossy: the same open port behaves differently. Needs --cap-add NET_ADMIN.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # docker run --rm --cap-add NET_ADMIN --network lab-net -v "<lab dir>:/lab" linux-lab:base bash /lab/ep3/04_firewall_and_slowness.sh
 FMT='dns=%{time_namelookup}s  connect=%{time_connect}s  first-byte=%{time_starttransfer}s  total=%{time_total}s\n'
 echo "### 1) baseline network latency:  ping -c 4"; ping -c 4 -q labapi | tail -2

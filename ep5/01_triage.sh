@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Ep5 - the 5-MINUTE TRIAGE CHECKLIST. READ-ONLY: it changes nothing, so it is safe on production.
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started with "sh"? re-run with bash
 # usage: bash 01_triage.sh [port-to-check]
 PORT="${1:-8080}"
 hr() { echo; echo "=== $* ==="; }
