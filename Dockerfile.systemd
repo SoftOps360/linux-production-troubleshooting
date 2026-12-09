@@ -1,0 +1,15 @@
+# Ubuntu 24.04 WITH systemd as PID 1 - for Ep4 (systemctl / journalctl). LAB ONLY.
+#   docker build -f Dockerfile.systemd -t linux-lab:systemd .
+#   docker run -d --name labsystemd --privileged --cgroupns=host -v /sys/fs/cgroup:/sys/fs/cgroup:rw \
+#          --tmpfs /run --tmpfs /run/lock -v "<lab dir>:/lab" linux-lab:systemd
+#   docker exec -it labsystemd bash
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      systemd systemd-sysv dbus nginx python3 procps psmisc util-linux curl iproute2 less ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && systemctl mask getty@tty1.service console-getty.service systemd-logind.service 2>/dev/null; \
+       systemctl disable nginx 2>/dev/null; true
+STOPSIGNAL SIGRTMIN+3
+WORKDIR /lab
+CMD ["/sbin/init"]
